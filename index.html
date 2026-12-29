@@ -2,1631 +2,452 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ساحة عوالم مَن أنتِ؟ ✨</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Tajawal & Cairo & Amiri -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            lavender: {
-              50: '#FAF7FD',
-              100: '#F2EAF9',
-              200: '#E8D5F2',
-              300: '#C9A9E6',
-              400: '#AC82D4',
-              500: '#9B72CF',
-              700: '#5D3C7E',
-            },
-            cream: {
-              50: '#FFFDF8',
-              100: '#FFF9F0',
-              200: '#F2E5C9',
-              300: '#E5D1A8',
-            },
-            dusty: {
-              100: '#FCEEF1',
-              200: '#F4C2C2',
-              300: '#EBB0BF',
-              400: '#D9859B',
-            },
-            sage: {
-              100: '#EEF5EC',
-              200: '#D5E5D0',
-              300: '#B0CCA8',
-              500: '#719468',
-            },
-            gold: {
-              100: '#FFF8DE',
-              200: '#FCE9A4',
-              300: '#F2CE5B',
-              400: '#D4AF37',
-              500: '#B8871B',
-            },
-            ink: '#4A362C',
-          },
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مَن أنتِ؟ — ساحة العوالم</title>
   <style>
-    body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(232, 213, 242, 0.6), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(244, 194, 194, 0.55), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(213, 229, 208, 0.55), transparent 50%),
-        linear-gradient(180deg, #FAF7FD 0%, #FFF9F0 50%, #F4EFE6 100%);
-      color: #4A362C;
-      min-height: 100vh;
+    :root {
+      --bg-cream: #fbf6ef;
+      --lavender: #8c6bb1;
+      --lavender-soft: #efe7f7;
+      --gold: #d9a441;
+      --gold-dark: #9c6b19;
+      --text: #3b2d4a;
+      --card: rgba(255, 252, 247, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #f6eefc 0%, var(--bg-cream) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       overflow-x: hidden;
     }
 
-    /* Subtle dot-grid stationery pattern */
-    .stationery-bg {
-      background-image: radial-gradient(rgba(155, 114, 207, 0.14) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+    .app {
+      min-height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 16px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Floating sparkles */
-    @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.25; }
-      50% { transform: translateY(-18px) scale(1.2); opacity: 0.85; }
-    }
-    .sparkle-particle {
-      position: fixed;
-      pointer-events: none;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #FFF8DE 0%, #F2CE5B 60%, transparent 100%);
-      box-shadow: 0 0 10px rgba(242, 206, 91, 0.8);
-      animation: floatSparkle var(--dur, 5s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      z-index: 1;
+    /* شريط علوي نظيف */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
     }
 
-    /* Hotspot glowing pulse */
-    @keyframes pulseRing {
-      0% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), inset 0 0 12px rgba(255, 248, 222, 0.35);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), inset 0 0 16px rgba(255, 248, 222, 0.15);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), inset 0 0 12px rgba(255, 248, 222, 0.35);
-      }
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .hotspot-btn {
-      position: absolute;
-      border-radius: 1.5rem;
-      background: rgba(255, 249, 240, 0.08);
-      border: 2px solid rgba(212, 175, 55, 0.45);
-      animation: pulseRing 3s infinite;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .pill-btn {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #fff8e7, #f5dfb0);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-    }
-    .hotspot-btn:hover,
-    .hotspot-btn:focus-visible {
-      background: rgba(232, 213, 242, 0.25);
-      border-color: rgba(212, 175, 55, 0.95);
-      transform: scale(1.03);
-      outline: none;
-    }
-    .hotspot-label {
-      opacity: 0;
-      transform: translateY(4px);
-      transition: all 0.25s ease;
-    }
-    .hotspot-btn:hover .hotspot-label,
-    .hotspot-btn:focus-visible .hotspot-label,
-    .show-labels .hotspot-label {
-      opacity: 1;
-      transform: translateY(0);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    /* Stage transitions */
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e3d2f2;
+      background: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شاشة الباب: مضغوطة لتظهر كاملة في أول شاشة */
     .stage {
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .stage.hidden-stage {
-      display: none;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Modal pop */
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-pop {
-      animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
-    /* Sparkle / Heart Burst */
-    @keyframes burstOut {
-      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+    .lead-text {
+      margin: 0;
+      font-size: 13.5px;
+      text-align: center;
+      color: #5b486e;
     }
-    .burst-item {
+
+    .door-frame {
+      position: relative;
+      width: 100%;
+      max-height: 64dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(72, 46, 102, 0.14);
+      background: #f5ece0;
+    }
+
+    .door-frame img {
+      width: 100%;
+      max-height: 64dvh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .primary-cta {
+      width: 100%;
+      max-width: 360px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #ffe79e, #e5b24c);
+      color: #362208;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(156, 107, 25, 0.25);
+    }
+
+    /* شاشة الخريطة والبيوت السبعة */
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(72, 46, 102, 0.14);
+      background: #f5ece0;
+    }
+
+    .map-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* مناطق النقر: مخفية بصريًا افتراضيًا بدون مربعات برتقالية */
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      border: none;
+      outline: none;
+      border-radius: 16px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .map-wrap.show-hotspots .hotspot {
+      background: rgba(255, 145, 0, 0.22);
+      border: 2px dashed #ff8c00;
+    }
+
+    /* شريط سفلي للمتابعة والمشاركة */
+    .bottom-bar {
+      position: sticky;
+      bottom: calc(env(safe-area-inset-bottom) + 6px);
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #e7daf4;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(59, 45, 74, 0.12);
+    }
+
+    .share-btn {
+      border: none;
+      background: var(--lavender-soft);
+      color: var(--text);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* نافذة البيت */
+    .modal-backdrop {
       position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      font-size: 1.35rem;
-      animation: burstOut 0.85s ease-out forwards;
+      inset: 0;
+      background: rgba(34, 21, 48, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
     }
 
-    /* Custom cute scrollbar */
-    ::-webkit-scrollbar { width: 7px; }
-    ::-webkit-scrollbar-track { background: #FAF7FD; }
-    ::-webkit-scrollbar-thumb { background: #C9A9E6; border-radius: 999px; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fffaf3;
+      border-radius: 22px;
+      padding: 18px;
+      border: 2px solid #eadcf6;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-link {
+      text-decoration: none;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #ffe79e, #e5b24c);
+      color: #362208;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
   </style>
 </head>
-
-<body class="stationery-bg relative selection:bg-lavender-200 selection:text-ink">
-
-  <!-- Background Floating Sparkles -->
-  <div id="sparkles-container" aria-hidden="true"></div>
-
-  <!-- Top Floating Controls -->
-  <div class="fixed top-4 inset-x-0 z-40 px-4 pointer-events-none flex items-center justify-between max-w-lg mx-auto">
-    <!-- Upload / Replace Images Gear Button -->
-    <button id="open-settings-btn" type="button" title="رفع أو تغيير الصور الأصلية"
-      class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream-50/95 backdrop-blur-md border-2 border-gold-300 text-ink text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
-      <span class="text-base">⚙️</span>
-      <span>صورك الأصلية</span>
-    </button>
-
-    <div class="pointer-events-auto flex items-center gap-2">
-      <!-- Toggle Sound -->
-      <button id="sound-toggle-btn" type="button" title="كتم / تشغيل الصوت"
-        class="w-9 h-9 rounded-full bg-cream-50/95 backdrop-blur-md border-2 border-lavender-200 text-lavender-700 shadow-lg flex items-center justify-center hover:scale-105 transition cursor-pointer">
-        <span id="sound-icon">🔔</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Responsive Portrait Container -->
-  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center px-3 py-16 sm:py-20">
-
-    <!-- =========================================================
-         STAGE 1: CLOSED DOOR IMAGE
-    ========================================================== -->
-    <section id="stage-closed" class="stage w-full max-w-[440px] mx-auto">
-      <div class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_20px_50px_-15px_rgba(93,60,126,0.35)] bg-lavender-100">
-        <!-- Real Closed Door Illustration -->
-        <img id="img-door-closed" src="door-closed.jpg" alt="افتحي بابكِ لعالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/E8D5F2/5D3C7E?text=door-closed.jpg%0Aاضغطي+⚙️+لرفع+الصورة';" />
-
-        <!-- Subtle glowing clickable hotspot on the door & knocker -->
-        <button id="open-door-hotspot" type="button" aria-label="اضغطي لفتح الباب"
-          class="hotspot-btn flex flex-col items-center justify-end pb-5"
-          style="top: 38%; left: 20%; width: 60%; height: 42%; border-radius: 999px 999px 1.5rem 1.5rem;">
-          <span class="px-5 py-2.5 rounded-full bg-gradient-to-b from-gold-200 via-gold-300 to-gold-400 text-ink font-extrabold text-sm sm:text-base shadow-xl border-2 border-cream-50 animate-bounce">
-            اضغطي لفتح الباب ✨
-          </span>
-        </button>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-group">
+        <button id="bell-btn" class="icon-btn" type="button" aria-label="تنبيهات">🔔</button>
+        <button id="toggle-hotspots-btn" class="pill-btn hidden" type="button">إظهار المناطق</button>
       </div>
-      <p class="text-center text-xs sm:text-sm text-ink/75 mt-3 font-medium">
-        وسط زحمة الأيام... اضغطي على الباب للدخول إلى عالمك الهادي 💜
-      </p>
-    </section>
+      <div class="topbar-group">
+        <button id="open-settings-btn" class="pill-btn hidden" type="button">⚙️ صورك الأصلية</button>
+        <button id="back-to-door-btn" class="pill-btn hidden" type="button">الباب</button>
+      </div>
+    </header>
 
-    <!-- =========================================================
-         STAGE 2: OPEN DOOR IMAGE
-    ========================================================== -->
-    <section id="stage-open" class="stage hidden-stage w-full max-w-[440px] mx-auto">
-      <div class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_20px_50px_-15px_rgba(212,175,55,0.4)] bg-cream-100">
-        <!-- Real Open Door Illustration -->
-        <img id="img-door-open" src="door-open.jpg" alt="أهلاً بكِ... ادخلي عالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/FFF9F0/B8871B?text=door-open.png%0Aاضغطي+⚙️+لرفع+الصورة';" />
+    <!-- شاشة الباب -->
+    <main id="door-view" class="stage">
+      <p class="lead-text">وسط زحمة الأيام… اضغطي على الباب للدخول إلى عالمك الهادي 💜</p>
+      <div class="door-frame">
+        <img id="door-img" src="door-closed.jpg" alt="باب عالم مَن أنتِ؟" />
+      </div>
+      <button id="open-door-btn" class="primary-cta" type="button">اضغطي لفتح الباب ✨</button>
+    </main>
 
-        <!-- Warm light glow overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-gold-100/20 via-transparent to-transparent pointer-events-none"></div>
+    <!-- شاشة الساحة والبيوت السبعة -->
+    <section id="map-view" class="hidden">
+      <div id="map-wrap" class="map-wrap">
+        <img id="map-img" src="map.png" alt="ساحة عوالم مَن أنتِ؟" />
 
-        <!-- Enter Courtyard Button -->
-        <div class="absolute bottom-8 inset-x-0 flex flex-col items-center gap-2 px-4">
-          <button id="enter-map-btn" type="button"
-            class="px-8 py-3.5 rounded-full bg-gradient-to-l from-lavender-500 via-lavender-400 to-gold-400 text-white font-extrabold text-base sm:text-lg shadow-[0_12px_30px_rgba(93,60,126,0.4)] border-2 border-cream-50 hover:scale-105 active:scale-95 transition-all cursor-pointer">
-            ادخلي الساحة 🌿✨
-          </button>
-          <button id="back-to-closed-btn" type="button"
-            class="text-xs px-3 py-1 rounded-full bg-cream-50/85 text-ink/80 hover:bg-cream-50 font-semibold shadow-sm cursor-pointer">
-            إغلاق الباب
-          </button>
-        </div>
+        <!-- اضبطي النسب حسب أماكن البيوت على الخريطة -->
+        <button class="hotspot" style="top: 23%; left: 32%; width: 36%; height: 18%;" data-house="family" aria-label="بيت أسرة مَن أنتِ؟"></button>
+        <button class="hotspot" style="top: 32%; left: 4%; width: 30%; height: 19%;" data-house="shop" aria-label="دكان المنتجات"></button>
+        <button class="hotspot" style="top: 34%; left: 65%; width: 31%; height: 18%;" data-house="journaling" aria-label="نادي التدوين"></button>
+        <button class="hotspot" style="top: 47%; left: 26%; width: 46%; height: 22%;" data-house="ramadan" aria-label="إصدار رمضان 2027"></button>
+        <button class="hotspot" style="top: 56%; left: 64%; width: 32%; height: 18%;" data-house="mail" aria-label="ونس و نادي البريد"></button>
+        <button class="hotspot" style="top: 71%; left: 4%; width: 36%; height: 22%;" data-house="world" aria-label="عالم مَن أنتِ؟"></button>
+        <button class="hotspot" style="top: 73%; left: 57%; width: 39%; height: 21%;" data-house="diaries" aria-label="يوميات مَن أنتِ؟"></button>
+      </div>
+
+      <div class="bottom-bar">
+        <span id="progress-text">💜 استكشفتي البيوت (0/7)</span>
+        <button id="share-btn" class="share-btn" type="button">مشاركة ✨</button>
       </div>
     </section>
-
-    <!-- =========================================================
-         STAGE 3: INTERACTIVE MAP WITH 7 EXACT HOTSPOTS + CHIBI GIRL
-    ========================================================== -->
-    <section id="stage-map" class="stage hidden-stage w-full max-w-[460px] mx-auto pb-20">
-      <!-- Mini Toolbar -->
-      <div class="flex items-center justify-between mb-3 px-1">
-        <button id="replay-door-btn" type="button"
-          class="text-xs px-3 py-1.5 rounded-full bg-cream-50/90 border border-lavender-200 text-lavender-700 hover:bg-lavender-100 transition shadow-sm font-bold cursor-pointer">
-          🚪 العودة للباب
-        </button>
-        <button id="toggle-labels-btn" type="button"
-          class="text-xs px-3 py-1.5 rounded-full bg-cream-50/90 border border-gold-200 text-ink hover:bg-gold-100 transition shadow-sm font-bold cursor-pointer">
-          👁️ إظهار الأسماء
-        </button>
-      </div>
-
-      <!-- Map Wrapper (Strict 9:16 portrait aspect ratio) -->
-      <div id="map-container" class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_22px_55px_-12px_rgba(93,60,126,0.35)] bg-cream-100">
-        <!-- Real Map Illustration -->
-        <img id="img-map" src="map.png" alt="ساحة عوالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/FFF9F0/5D3C7E?text=map.jpg%0Aاضغطي+⚙️+لرفع+صورة+الخريطة';" />
-
-        <!-- Transparent Hotspots Layer (Rendered dynamically via JS) -->
-        <div id="hotspots-layer" class="absolute inset-0"></div>
-      </div>
-
-      <p class="text-center text-xs sm:text-sm text-lavender-700 mt-3 font-bold">
-        اضغطي على أي بيت (أو على البنت الصغيرة!) واكتشفي حكايته ✨
-      </p>
-    </section>
   </div>
 
-  <!-- =========================================================
-       STICKY PROGRESS TRACKER (Visible in Stage 3)
-  ========================================================== -->
-  <div id="progress-pill" class="fixed bottom-4 inset-x-0 z-30 hidden justify-center px-4 pointer-events-none">
-    <div class="pointer-events-auto flex items-center gap-3 bg-cream-50/95 backdrop-blur-md border-2 border-lavender-200 shadow-[0_10px_30px_rgba(93,60,126,0.25)] rounded-full px-5 py-2.5">
-      <span class="text-lg">💜</span>
-      <span id="progress-text" class="text-xs sm:text-sm font-extrabold text-ink">
-        تم استكشاف 0 من 7 بيوت
-      </span>
-      <div class="hidden sm:block w-20 h-2 bg-lavender-100 rounded-full overflow-hidden border border-lavender-200">
-        <div id="progress-bar" class="h-full bg-gradient-to-l from-lavender-500 to-gold-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+  <!-- نافذة تفاصيل البيت -->
+  <div id="house-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
       </div>
-      <div class="h-4 w-px bg-lavender-200"></div>
-      <button id="share-btn" type="button" class="text-xs font-bold text-lavender-700 hover:text-lavender-500 cursor-pointer">
-        مشاركة ✨
-      </button>
+      <p id="modal-body" style="margin: 0; line-height: 1.7;"></p>
+      <div id="modal-actions" class="modal-actions"></div>
     </div>
   </div>
 
-  <!-- =========================================================
-       HOUSE DETAIL MODAL
-  ========================================================== -->
-  <div id="house-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-sm">
-    <div class="modal-pop relative w-full max-w-md max-h-[88vh] overflow-y-auto rounded-[2.2rem] bg-cream-100 border-[3px] border-lavender-200 shadow-2xl p-6 text-right">
-      <button id="modal-close-x" type="button" aria-label="إغلاق"
-        class="absolute top-4 left-4 w-9 h-9 rounded-full bg-lavender-100 text-lavender-700 hover:bg-lavender-200 flex items-center justify-center font-bold transition cursor-pointer">
-        ✕
-      </button>
-
-      <div id="modal-body"></div>
-
-      <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between gap-3">
-        <button id="modal-close-btn" type="button"
-          class="w-full py-2.5 rounded-full bg-gradient-to-l from-lavender-500 to-lavender-400 text-white font-bold shadow-md hover:shadow-lg transition cursor-pointer">
-          ارجعي للساحة وافتحي بيت تاني ✨
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       UPLOAD / REPLACE ORIGINAL IMAGES MODAL
-  ========================================================== -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-    <div class="modal-pop relative w-full max-w-md rounded-[2.2rem] bg-cream-50 border-[3px] border-gold-300 shadow-2xl p-6 text-right">
-      <button id="settings-close-x" type="button" aria-label="إغلاق"
-        class="absolute top-4 left-4 w-9 h-9 rounded-full bg-gold-100 text-ink hover:bg-gold-200 flex items-center justify-center font-bold transition cursor-pointer">
-        ✕
-      </button>
-
-      <h2 class="text-xl font-extrabold text-ink mb-1">⚙️ صورك الأصلية</h2>
-      <p class="text-xs text-ink/75 mb-4 leading-relaxed">
-        اختاري صوركِ الـ 3 مباشرة من جهازكِ أو هاتفكِ لتظهر فوراً في المعاينة (أو ضعيها بنفس الأسماء بجانب ملف <code class="bg-lavender-100 px-1 rounded">index.html</code>).
-      </p>
-
-      <div class="space-y-3 text-sm">
-        <label class="block p-3 rounded-2xl bg-lavender-50 border border-lavender-200 cursor-pointer hover:bg-lavender-100/70 transition">
-          <div class="font-bold text-lavender-700 mb-1">1. صورة الباب المقفول (<code class="text-xs">door-closed.jpg</code>)</div>
-          <input id="upload-closed" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-
-        <label class="block p-3 rounded-2xl bg-cream-100 border border-gold-200 cursor-pointer hover:bg-gold-100/60 transition">
-          <div class="font-bold text-gold-500 mb-1">2. صورة الباب المفتوح (<code class="text-xs">door-open.png</code>)</div>
-          <input id="upload-open" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-
-        <label class="block p-3 rounded-2xl bg-sage-100 border border-sage-200 cursor-pointer hover:bg-sage-200/50 transition">
-          <div class="font-bold text-sage-500 mb-1">3. صورة الخريطة الكاملة (<code class="text-xs">map.jpg</code>)</div>
-          <input id="upload-map" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-      </div>
-
-      <div class="mt-5 flex items-center justify-between gap-2">
-        <button id="clear-images-btn" type="button"
-          class="px-4 py-2 rounded-full bg-dusty-100 text-dusty-400 text-xs font-bold hover:bg-dusty-200/60 transition cursor-pointer">
-          مسح الصور المحفوظة
-        </button>
-        <button id="settings-done-btn" type="button"
-          class="px-6 py-2 rounded-full bg-gradient-to-l from-gold-400 to-gold-300 text-ink text-xs font-extrabold shadow-sm cursor-pointer">
-          تم وحفظ ✨
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Message -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-ink text-cream-50 text-xs sm:text-sm font-bold shadow-xl"></div>
-
-  <!-- =========================================================
-       APPLICATION SCRIPT
-  ========================================================== -->
   <script>
-    // =========================================================
-    // 1. DIRECT IMAGE SLOTS (Put your 3 files in the same folder)
-    // =========================================================
-    const DEFAULT_IMAGES = {
-      closed: 'door-closed.jpg',
-      open: 'door-open.png',
-      map: 'map.jpg',
+    // اجعليها true فقط وقت التعديل والمراجعة الداخلية
+    const SHOW_ADMIN_TOOLS = false;
+
+    const HOUSES = {
+      family: {
+        title: "بيت أسرة مَن أنتِ؟",
+        body: "المكان اللي يجمع حكاياتنا ودفء البدايات في سلسلة Mnante_world.",
+        ctaLabel: "شاهدي الحلقات",
+        ctaHref: "https://www.youtube.com/@Mnante_world"
+      },
+      shop: {
+        title: "دكان المنتجات",
+        body: "دفاتر، ستيكرات، وبلانرز مصممة لترافق تدوينك اليومي.",
+        ctaLabel: "اطلبي من هنا",
+        ctaHref: "#order"
+      },
+      journaling: {
+        title: "نادي التدوين",
+        body: "مساحة هادية لكتابة أفكارك اليومية من غير أحكام.",
+        ctaLabel: "ابدئي تدوينة",
+        ctaHref: "#journal"
+      },
+      ramadan: {
+        title: "إصدار رمضان 2027",
+        body: "مجموعة موسمية قيد التحضير — سجّلي اهتمامك لتصلك أول بأول.",
+        ctaLabel: "فكّريني أول ما ينزل",
+        ctaHref: "#ramadan-waitlist"
+      },
+      mail: {
+        title: "ونس و نادي البريد",
+        body: "رسائل قصيرة ودافئة توصل لقلبك في الأوقات المزدحمة.",
+        ctaLabel: "اقرئي رسالة اليوم",
+        ctaHref: "#mail"
+      },
+      world: {
+        title: "عالم مَن أنتِ؟",
+        body: "الجسر التفاعلي اللي يربط فيديوهات الشورتس بتجربة لمس وحكاية.",
+        ctaLabel: "استكشفي المزيد",
+        ctaHref: "https://www.youtube.com/@Mnante_world"
+      },
+      diaries: {
+        title: "يوميات مَن أنتِ؟",
+        body: "مواقف صغيرة من يومنا بنحكيها ببساطة وصدق.",
+        ctaLabel: "الحلقات القصيرة",
+        ctaHref: "https://www.youtube.com/@Mnante_world"
+      }
     };
 
-    // =========================================================
-    // 2. EXACT HOTSPOT COORDINATES & MODAL CONTENT
-    // =========================================================
-    const HOTSPOTS = [
-      {
-        id: 'family',
-        isHouse: true,
-        title: 'بيت أسرة مَن أنتِ؟',
-        subtitle: 'دفا الصحبة والاحتواء',
-        emoji: '🏡',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '14%', left: '26%', width: '48%', height: '20%' },
-        description: 'هنا المكان اللي بتحسي فيه إنك مش لوحدك. أسرة مَن أنتِ؟ هي بيت دافي بيجمعنا على الود، التشجيع، ومشاركة اللحظات الحقيقية من غير تكلّف.',
-        extraHTML: `
-          <div class="mt-4 grid grid-cols-2 gap-3 text-center">
-            <div class="p-3 rounded-2xl bg-lavender-50 border border-lavender-200">
-              <div class="text-xl">🤍</div>
-              <div class="text-xs font-bold text-lavender-700 mt-1">مساحة آمنة</div>
-              <p class="text-[11px] text-ink/70">للحكايات والفضفضة</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-sage-100 border border-sage-200">
-              <div class="text-xl">🌱</div>
-              <div class="text-xs font-bold text-sage-500 mt-1">صحبة طيبة</div>
-              <p class="text-[11px] text-ink/70">بنشجع بعض بهدوء</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'shop',
-        isHouse: true,
-        title: 'دكان المنتجات',
-        subtitle: 'دفاتر وستيكرات بتشبهك',
-        emoji: '🛍️',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '27%', left: '5%', width: '36%', height: '20%' },
-        description: 'منتجات مصممة بحب وتفاصيل هادية عشان تزين مكتبك وتفرح قلبك في كل مرة تفتحي فيها دفترك.',
-        extraHTML: `
-          <div class="mt-4 space-y-2.5">
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-lavender-50 border border-lavender-200">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">📓</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">دفتر التدوين الهادي</div>
-                <div class="text-xs text-ink/70">ورق كريمي ناعم + صفحات امتنان وتأمل</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-dusty-100 border border-dusty-200">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">🌸</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">مجموعة ستيكرات "مَن أنتِ؟"</div>
-                <div class="text-xs text-ink/70">رسومات باستيل دافئة وعبارات مشجعة</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-300">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">🕯️</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">شمعة اللافندر والفانيليا</div>
-                <div class="text-xs text-ink/70">رفيقة جلسات التدوين المسائية</div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'journaling',
-        isHouse: true,
-        title: 'نادي التدوين',
-        subtitle: 'فضفضي بورقة وقلم',
-        emoji: '✍️',
-        badgeColor: 'bg-sage-100 text-sage-500',
-        style: { top: '27%', left: '60%', width: '36%', height: '20%' },
-        description: 'خدي نفس عميق، وامسكي قلمك. هنا بنتعلم نسمع صوتنا الداخلي من خلال التدوين اليومي وتنظيم الأفكار بهدوء.',
-        interactive: 'journaling'
-      },
-      {
-        id: 'ramadan',
-        isHouse: true,
-        title: 'إصدار رمضان 2027',
-        subtitle: 'مفاجآت نور وسكينة قريبًا',
-        emoji: '🌙',
-        badgeColor: 'bg-gold-100 text-gold-500',
-        style: { top: '43%', left: '32%', width: '36%', height: '20%' },
-        description: 'بنجهّز لكم نسخة استثنائية من "دفتر رمضان 2027"… مليانة هدوء، تخطيط للعبادات، وتأملات تلمس القلب.',
-        interactive: 'ramadan'
-      },
-      {
-        id: 'mail',
-        isHouse: true,
-        title: 'وئس و نادي البريد',
-        subtitle: 'رسائل دافئة بتوصلك',
-        emoji: '💌',
-        badgeColor: 'bg-dusty-100 text-dusty-400',
-        style: { top: '50%', left: '64%', width: '33%', height: '18%' },
-        description: 'في عالم الرسائل السريعة، لسه للكلمة المكتوبة بصدق سحرها الخاص. افتحي ظرفك المفاجئ النهارده!',
-        interactive: 'mail'
-      },
-      {
-        id: 'world',
-        isHouse: true,
-        title: 'عالم مَن أنتِ؟',
-        subtitle: 'لكل حكاية باب… افتحي بابكِ',
-        emoji: '🔑',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '62%', left: '3%', width: '36%', height: '24%' },
-        description: 'السؤال اللي بدأ منه كل شيء: مَن أنتِ؟ مش عشان نجاوب عليه مرة واحدة، لكن عشان نكتشف نفسنا في كل مرحلة بحب وفضول.',
-        extraHTML: `
-          <div class="mt-4 p-4 rounded-2xl bg-lavender-50 border border-lavender-200 text-center">
-            <p class="font-serif text-xl font-bold text-lavender-700">
-              "لكل حكاية باب… افتحي بابكِ"
-            </p>
-            <p class="text-xs text-ink/75 mt-2">
-              إحنا بنحتفي بالتفاصيل الصغيرة، بالهدوء بعد يوم طويل، وبالبنت الحقيقية اللي جواكي.
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'diary',
-        isHouse: true,
-        title: 'يوميات مَن أنتِ؟',
-        subtitle: 'ركن الكنبة والشاي الدافي',
-        emoji: '☕',
-        badgeColor: 'bg-dusty-100 text-dusty-400',
-        style: { top: '70%', left: '58%', width: '39%', height: '20%' },
-        description: 'مقتطفات حقيقية بتشبهنا… لحظات ضحك، تعب، امتنان، وكوباية شاي سخنة بتصلّح مزاج اليوم كله.',
-        extraHTML: `
-          <div class="mt-4 space-y-2.5 text-sm">
-            <div class="p-3.5 rounded-2xl bg-dusty-100/70 border border-dusty-200">
-              <div class="text-xs font-bold text-dusty-400 mb-1">☕ تأمل اليوم</div>
-              <p class="text-ink/85">"النهارده اتعلمت إن مش لازم أنجز كل حاجة عشان يكون يومي ناجح… كفاية إني كنت لطيفة مع نفسي."</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-300">
-              <div class="text-xs font-bold text-gold-500 mb-1">🌙 همسة مسائية</div>
-              <p class="text-ink/85">"أحلى لحظة في اليوم هي أول دقيقتين هدوء بعد ما كل حاجة تهدى."</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'chibi',
-        isHouse: false,
-        title: 'أهلاً بيكي يا جميلة! 💜',
-        subtitle: 'رفيقتك في الساحة',
-        emoji: '👧🏻',
-        badgeColor: 'bg-gold-100 text-gold-500',
-        style: { top: '74%', left: '35%', width: '22%', height: '18%' },
-        description: 'أنا فرحانة إنك جيتي تزورينا النهارده! 🌸 خدي وقتك ولفي براحتك بين البيوت السبعة… وكل بيت فيه مفاجأة دافئة مستنياكي.',
-        extraHTML: `
-          <div class="mt-4 p-4 rounded-2xl bg-gold-100/70 border border-gold-200 text-center">
-            <p class="text-sm font-bold text-ink">قوليلي… تحبي نفتح باب أنهي بيت الأول؟ ✨</p>
-          </div>
-        `
-      }
-    ];
+    const visited = new Set(JSON.parse(localStorage.getItem("man_anti_visited") || "[]"));
 
-    const TOTAL_HOUSES = HOTSPOTS.filter((h) => h.isHouse).length;
-    let openedHouses = new Set();
-    let soundEnabled = true;
-    let savedJournalNote = '';
+    const openSettingsBtn = document.getElementById("open-settings-btn");
+    const toggleHotspotsBtn = document.getElementById("toggle-hotspots-btn");
+    const backToDoorBtn = document.getElementById("back-to-door-btn");
+    const doorView = document.getElementById("door-view");
+    const mapView = document.getElementById("map-view");
+    const mapWrap = document.getElementById("map-wrap");
+    const doorImg = document.getElementById("door-img");
+    const openDoorBtn = document.getElementById("open-door-btn");
+    const progressText = document.getElementById("progress-text");
+    const shareBtn = document.getElementById("share-btn");
+    const modal = document.getElementById("house-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalActions = document.getElementById("modal-actions");
+    const closeModalBtn = document.getElementById("close-modal-btn");
 
-    // Load saved state safely
-    try {
-      const savedDoors = localStorage.getItem('manAnti_real_opened');
-      if (savedDoors) openedHouses = new Set(JSON.parse(savedDoors));
-      const savedNote = localStorage.getItem('manAnti_real_journal');
-      if (savedNote) savedJournalNote = savedNote;
-    } catch (e) {}
+    if (SHOW_ADMIN_TOOLS) {
+      openSettingsBtn.classList.remove("hidden");
+      toggleHotspotsBtn.classList.remove("hidden");
+    }
 
-    // Load saved custom uploaded images from localStorage
-    function loadSavedImages() {
-      const keys = ['closed', 'open', 'map'];
-      const elIds = { closed: 'img-door-closed', open: 'img-door-open', map: 'img-map' };
-      keys.forEach((key) => {
-        try {
-          const dataUrl = localStorage.getItem(`manAnti_img_${key}`);
-          if (dataUrl) {
-            document.getElementById(elIds[key]).src = dataUrl;
-          } else {
-            document.getElementById(elIds[key]).src = DEFAULT_IMAGES[key];
-          }
-        } catch (e) {}
+    function updateProgress() {
+      const count = visited.size;
+      progressText.textContent = count === 7
+        ? "💜 استكشفتي كل البيوت (7/7) 🎉"
+        : `💜 استكشفتي البيوت (${count}/7)`;
+    }
+
+    openDoorBtn.addEventListener("click", () => {
+      doorImg.src = "door-open.jpg";
+      setTimeout(() => {
+        doorView.classList.add("hidden");
+        mapView.classList.remove("hidden");
+        backToDoorBtn.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, 280);
+    });
+
+    backToDoorBtn.addEventListener("click", () => {
+      doorImg.src = "door-closed.jpg";
+      mapView.classList.add("hidden");
+      backToDoorBtn.classList.add("hidden");
+      doorView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+
+    toggleHotspotsBtn.addEventListener("click", () => {
+      mapWrap.classList.toggle("show-hotspots");
+    });
+
+    document.querySelectorAll(".hotspot").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.house;
+        const item = HOUSES[key];
+        if (!item) return;
+
+        visited.add(key);
+        localStorage.setItem("man_anti_visited", JSON.stringify([...visited]));
+        updateProgress();
+
+        modalTitle.textContent = item.title;
+        modalBody.textContent = item.body;
+        modalActions.innerHTML = `<a class="cta-link" href="${item.ctaHref}" target="_blank" rel="noopener">${item.ctaLabel}</a>`;
+        modal.classList.remove("hidden");
       });
-    }
+    });
 
-    // Handle file upload -> Data URL & save
-    function bindImageUpload(inputId, key, imgId) {
-      const input = document.getElementById(inputId);
-      input.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const url = ev.target.result;
-          document.getElementById(imgId).src = url;
-          try {
-            localStorage.setItem(`manAnti_img_${key}`, url);
-            showToast('تم تحديث الصورة وحفظها بنجاح ✨');
-          } catch (err) {
-            // Fallback to object URL if image is too large for localStorage
-            document.getElementById(imgId).src = URL.createObjectURL(file);
-            showToast('تم عرض الصورة في هذه الجلسة ✨');
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+    closeModalBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
 
-    // --- Soft Magical Chime (Web Audio API) ---
-    function playChime() {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.7);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.08);
-          osc.stop(ctx.currentTime + i * 0.08 + 0.75);
-        });
-      } catch (e) {}
-    }
-
-    // --- Floating Sparkles ---
-    function createSparkles() {
-      const container = document.getElementById('sparkles-container');
-      for (let i = 0; i < 20; i++) {
-        const el = document.createElement('div');
-        el.className = 'sparkle-particle';
-        const size = Math.random() * 8 + 4;
-        el.style.width = `${size}px`;
-        el.style.height = `${size}px`;
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.top = `${Math.random() * 100}vh`;
-        el.style.setProperty('--dur', `${Math.random() * 4 + 4}s`);
-        el.style.setProperty('--delay', `${Math.random() * 3}s`);
-        container.appendChild(el);
-      }
-    }
-
-    // --- Sparkle Burst Effect ---
-    function triggerBurst(x, y) {
-      const emojis = ['✨', '💜', '🌸', '💛', '🦋'];
-      for (let i = 0; i < 12; i++) {
-        const item = document.createElement('span');
-        item.className = 'burst-item';
-        item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        item.style.left = `${x}px`;
-        item.style.top = `${y}px`;
-        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
-        const dist = 55 + Math.random() * 65;
-        item.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        item.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-        item.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
-        document.body.appendChild(item);
-        setTimeout(() => item.remove(), 900);
-      }
-    }
-
-    // --- Toast Helper ---
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
-    }
-
-    // --- Switch Stage ---
-    function showStage(stageName) {
-      const stages = {
-        closed: document.getElementById('stage-closed'),
-        open: document.getElementById('stage-open'),
-        map: document.getElementById('stage-map'),
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "مَن أنتِ؟ — ساحة العوالم",
+        text: "افتحي بابك لعالم مَن أنتِ؟ ✨",
+        url: window.location.href
       };
-      Object.values(stages).forEach((s) => s.classList.add('hidden-stage'));
-      stages[stageName].classList.remove('hidden-stage');
-
-      const pill = document.getElementById('progress-pill');
-      if (stageName === 'map') {
-        pill.classList.remove('hidden');
-        pill.classList.add('flex');
-      } else {
-        pill.classList.add('hidden');
-        pill.classList.remove('flex');
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        shareBtn.textContent = "تم النسخ ✓";
+        setTimeout(() => (shareBtn.textContent = "مشاركة ✨"), 1500);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // --- Render Hotspots on the Map ---
-    function renderHotspots() {
-      const layer = document.getElementById('hotspots-layer');
-      layer.innerHTML = '';
-
-      HOTSPOTS.forEach((spot) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hotspot-btn flex items-center justify-center p-1';
-        btn.setAttribute('aria-label', spot.title);
-        Object.assign(btn.style, spot.style);
-
-        const isVisited = spot.isHouse && openedHouses.has(spot.id);
-        btn.innerHTML = `
-          <span class="hotspot-label px-2.5 py-1 rounded-full bg-cream-50/95 border border-gold-300 text-ink text-[10px] sm:text-xs font-extrabold shadow-md whitespace-nowrap">
-            ${isVisited ? '✓ ' : ''}${spot.emoji} ${spot.title}
-          </span>
-        `;
-
-        btn.addEventListener('click', (e) => {
-          triggerBurst(e.clientX, e.clientY);
-          openModal(spot);
-        });
-
-   <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ساحة عوالم مَن أنتِ؟ ✨</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Tajawal & Cairo & Amiri -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            lavender: {
-              50: '#FAF7FD',
-              100: '#F2EAF9',
-              200: '#E8D5F2',
-              300: '#C9A9E6',
-              400: '#AC82D4',
-              500: '#9B72CF',
-              700: '#5D3C7E',
-            },
-            cream: {
-              50: '#FFFDF8',
-              100: '#FFF9F0',
-              200: '#F2E5C9',
-              300: '#E5D1A8',
-            },
-            dusty: {
-              100: '#FCEEF1',
-              200: '#F4C2C2',
-              300: '#EBB0BF',
-              400: '#D9859B',
-            },
-            sage: {
-              100: '#EEF5EC',
-              200: '#D5E5D0',
-              300: '#B0CCA8',
-              500: '#719468',
-            },
-            gold: {
-              100: '#FFF8DE',
-              200: '#FCE9A4',
-              300: '#F2CE5B',
-              400: '#D4AF37',
-              500: '#B8871B',
-            },
-            ink: '#4A362C',
-          },
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(232, 213, 242, 0.6), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(244, 194, 194, 0.55), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(213, 229, 208, 0.55), transparent 50%),
-        linear-gradient(180deg, #FAF7FD 0%, #FFF9F0 50%, #F4EFE6 100%);
-      color: #4A362C;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Subtle dot-grid stationery pattern */
-    .stationery-bg {
-      background-image: radial-gradient(rgba(155, 114, 207, 0.14) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
-    }
-
-    /* Floating sparkles */
-    @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.25; }
-      50% { transform: translateY(-18px) scale(1.2); opacity: 0.85; }
-    }
-    .sparkle-particle {
-      position: fixed;
-      pointer-events: none;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #FFF8DE 0%, #F2CE5B 60%, transparent 100%);
-      box-shadow: 0 0 10px rgba(242, 206, 91, 0.8);
-      animation: floatSparkle var(--dur, 5s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      z-index: 1;
-    }
-
-    /* Hotspot glowing pulse */
-    @keyframes pulseRing {
-      0% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), inset 0 0 12px rgba(255, 248, 222, 0.35);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), inset 0 0 16px rgba(255, 248, 222, 0.15);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), inset 0 0 12px rgba(255, 248, 222, 0.35);
-      }
-    }
-    .hotspot-btn {
-      position: absolute;
-      border-radius: 1.5rem;
-      background: rgba(255, 249, 240, 0.08);
-      border: 2px solid rgba(212, 175, 55, 0.45);
-      animation: pulseRing 3s infinite;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-    .hotspot-btn:hover,
-    .hotspot-btn:focus-visible {
-      background: rgba(232, 213, 242, 0.25);
-      border-color: rgba(212, 175, 55, 0.95);
-      transform: scale(1.03);
-      outline: none;
-    }
-    .hotspot-label {
-      opacity: 0;
-      transform: translateY(4px);
-      transition: all 0.25s ease;
-    }
-    .hotspot-btn:hover .hotspot-label,
-    .hotspot-btn:focus-visible .hotspot-label,
-    .show-labels .hotspot-label {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stage transitions */
-    .stage {
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .stage.hidden-stage {
-      display: none;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Modal pop */
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-pop {
-      animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Sparkle / Heart Burst */
-    @keyframes burstOut {
-      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
-    }
-    .burst-item {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      font-size: 1.35rem;
-      animation: burstOut 0.85s ease-out forwards;
-    }
-
-    /* Custom cute scrollbar */
-    ::-webkit-scrollbar { width: 7px; }
-    ::-webkit-scrollbar-track { background: #FAF7FD; }
-    ::-webkit-scrollbar-thumb { background: #C9A9E6; border-radius: 999px; }
-  </style>
-</head>
-
-<body class="stationery-bg relative selection:bg-lavender-200 selection:text-ink">
-
-  <!-- Background Floating Sparkles -->
-  <div id="sparkles-container" aria-hidden="true"></div>
-
-  <!-- Top Floating Controls -->
-  <div class="fixed top-4 inset-x-0 z-40 px-4 pointer-events-none flex items-center justify-between max-w-lg mx-auto">
-    <!-- Upload / Replace Images Gear Button -->
-    <button id="open-settings-btn" type="button" title="رفع أو تغيير الصور الأصلية"
-      class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream-50/95 backdrop-blur-md border-2 border-gold-300 text-ink text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
-      <span class="text-base">⚙️</span>
-      <span>صورك الأصلية</span>
-    </button>
-
-    <div class="pointer-events-auto flex items-center gap-2">
-      <!-- Toggle Sound -->
-      <button id="sound-toggle-btn" type="button" title="كتم / تشغيل الصوت"
-        class="w-9 h-9 rounded-full bg-cream-50/95 backdrop-blur-md border-2 border-lavender-200 text-lavender-700 shadow-lg flex items-center justify-center hover:scale-105 transition cursor-pointer">
-        <span id="sound-icon">🔔</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Responsive Portrait Container -->
-  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center px-3 py-16 sm:py-20">
-
-    <!-- =========================================================
-         STAGE 1: CLOSED DOOR IMAGE
-    ========================================================== -->
-    <section id="stage-closed" class="stage w-full max-w-[440px] mx-auto">
-      <div class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_20px_50px_-15px_rgba(93,60,126,0.35)] bg-lavender-100">
-        <!-- Real Closed Door Illustration -->
-        <img id="img-door-closed" src="door-closed.jpg" alt="افتحي بابكِ لعالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/E8D5F2/5D3C7E?text=door-closed.jpg%0Aاضغطي+⚙️+لرفع+الصورة';" />
-
-        <!-- Subtle glowing clickable hotspot on the door & knocker -->
-        <button id="open-door-hotspot" type="button" aria-label="اضغطي لفتح الباب"
-          class="hotspot-btn flex flex-col items-center justify-end pb-5"
-          style="top: 38%; left: 20%; width: 60%; height: 42%; border-radius: 999px 999px 1.5rem 1.5rem;">
-          <span class="px-5 py-2.5 rounded-full bg-gradient-to-b from-gold-200 via-gold-300 to-gold-400 text-ink font-extrabold text-sm sm:text-base shadow-xl border-2 border-cream-50 animate-bounce">
-            اضغطي لفتح الباب ✨
-          </span>
-        </button>
-      </div>
-      <p class="text-center text-xs sm:text-sm text-ink/75 mt-3 font-medium">
-        وسط زحمة الأيام... اضغطي على الباب للدخول إلى عالمك الهادي 💜
-      </p>
-    </section>
-
-    <!-- =========================================================
-         STAGE 2: OPEN DOOR IMAGE
-    ========================================================== -->
-    <section id="stage-open" class="stage hidden-stage w-full max-w-[440px] mx-auto">
-      <div class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_20px_50px_-15px_rgba(212,175,55,0.4)] bg-cream-100">
-        <!-- Real Open Door Illustration -->
-        <img id="img-door-open" src="door-open.jpg" alt="أهلاً بكِ... ادخلي عالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/FFF9F0/B8871B?text=door-open.jpg%0Aاضغطي+⚙️+لرفع+الصورة';" />
-
-        <!-- Warm light glow overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-gold-100/20 via-transparent to-transparent pointer-events-none"></div>
-
-        <!-- Enter Courtyard Button -->
-        <div class="absolute bottom-8 inset-x-0 flex flex-col items-center gap-2 px-4">
-          <button id="enter-map-btn" type="button"
-            class="px-8 py-3.5 rounded-full bg-gradient-to-l from-lavender-500 via-lavender-400 to-gold-400 text-white font-extrabold text-base sm:text-lg shadow-[0_12px_30px_rgba(93,60,126,0.4)] border-2 border-cream-50 hover:scale-105 active:scale-95 transition-all cursor-pointer">
-            ادخلي الساحة 🌿✨
-          </button>
-          <button id="back-to-closed-btn" type="button"
-            class="text-xs px-3 py-1 rounded-full bg-cream-50/85 text-ink/80 hover:bg-cream-50 font-semibold shadow-sm cursor-pointer">
-            إغلاق الباب
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         STAGE 3: INTERACTIVE MAP WITH 7 EXACT HOTSPOTS + CHIBI GIRL
-    ========================================================== -->
-    <section id="stage-map" class="stage hidden-stage w-full max-w-[460px] mx-auto pb-20">
-      <!-- Mini Toolbar -->
-      <div class="flex items-center justify-between mb-3 px-1">
-        <button id="replay-door-btn" type="button"
-          class="text-xs px-3 py-1.5 rounded-full bg-cream-50/90 border border-lavender-200 text-lavender-700 hover:bg-lavender-100 transition shadow-sm font-bold cursor-pointer">
-          🚪 العودة للباب
-        </button>
-        <button id="toggle-labels-btn" type="button"
-          class="text-xs px-3 py-1.5 rounded-full bg-cream-50/90 border border-gold-200 text-ink hover:bg-gold-100 transition shadow-sm font-bold cursor-pointer">
-          👁️ إظهار الأسماء
-        </button>
-      </div>
-
-      <!-- Map Wrapper (Strict 9:16 portrait aspect ratio) -->
-      <div id="map-container" class="relative w-full aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[5px] border-cream-50 shadow-[0_22px_55px_-12px_rgba(93,60,126,0.35)] bg-cream-100">
-        <!-- Real Map Illustration -->
-        <img id="img-map" src="map.png" alt="ساحة عوالم مَن أنتِ؟"
-          class="w-full h-full object-cover select-none"
-          onerror="this.src='https://placehold.co/540x960/FFF9F0/5D3C7E?text=map.png%0Aاضغطي+⚙️+لرفع+صورة+الخريطة';" />
-
-        <!-- Transparent Hotspots Layer (Rendered dynamically via JS) -->
-        <div id="hotspots-layer" class="absolute inset-0"></div>
-      </div>
-
-      <p class="text-center text-xs sm:text-sm text-lavender-700 mt-3 font-bold">
-        اضغطي على أي بيت (أو على البنت الصغيرة!) واكتشفي حكايته ✨
-      </p>
-    </section>
-  </div>
-
-  <!-- =========================================================
-       STICKY PROGRESS TRACKER (Visible in Stage 3)
-  ========================================================== -->
-  <div id="progress-pill" class="fixed bottom-4 inset-x-0 z-30 hidden justify-center px-4 pointer-events-none">
-    <div class="pointer-events-auto flex items-center gap-3 bg-cream-50/95 backdrop-blur-md border-2 border-lavender-200 shadow-[0_10px_30px_rgba(93,60,126,0.25)] rounded-full px-5 py-2.5">
-      <span class="text-lg">💜</span>
-      <span id="progress-text" class="text-xs sm:text-sm font-extrabold text-ink">
-        تم استكشاف 0 من 7 بيوت
-      </span>
-      <div class="hidden sm:block w-20 h-2 bg-lavender-100 rounded-full overflow-hidden border border-lavender-200">
-        <div id="progress-bar" class="h-full bg-gradient-to-l from-lavender-500 to-gold-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-      </div>
-      <div class="h-4 w-px bg-lavender-200"></div>
-      <button id="share-btn" type="button" class="text-xs font-bold text-lavender-700 hover:text-lavender-500 cursor-pointer">
-        مشاركة ✨
-      </button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       HOUSE DETAIL MODAL
-  ========================================================== -->
-  <div id="house-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-sm">
-    <div class="modal-pop relative w-full max-w-md max-h-[88vh] overflow-y-auto rounded-[2.2rem] bg-cream-100 border-[3px] border-lavender-200 shadow-2xl p-6 text-right">
-      <button id="modal-close-x" type="button" aria-label="إغلاق"
-        class="absolute top-4 left-4 w-9 h-9 rounded-full bg-lavender-100 text-lavender-700 hover:bg-lavender-200 flex items-center justify-center font-bold transition cursor-pointer">
-        ✕
-      </button>
-
-      <div id="modal-body"></div>
-
-      <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between gap-3">
-        <button id="modal-close-btn" type="button"
-          class="w-full py-2.5 rounded-full bg-gradient-to-l from-lavender-500 to-lavender-400 text-white font-bold shadow-md hover:shadow-lg transition cursor-pointer">
-          ارجعي للساحة وافتحي بيت تاني ✨
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       UPLOAD / REPLACE ORIGINAL IMAGES MODAL
-  ========================================================== -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-    <div class="modal-pop relative w-full max-w-md rounded-[2.2rem] bg-cream-50 border-[3px] border-gold-300 shadow-2xl p-6 text-right">
-      <button id="settings-close-x" type="button" aria-label="إغلاق"
-        class="absolute top-4 left-4 w-9 h-9 rounded-full bg-gold-100 text-ink hover:bg-gold-200 flex items-center justify-center font-bold transition cursor-pointer">
-        ✕
-      </button>
-
-      <h2 class="text-xl font-extrabold text-ink mb-1">⚙️ صورك الأصلية</h2>
-      <p class="text-xs text-ink/75 mb-4 leading-relaxed">
-        اختاري صوركِ الـ 3 مباشرة من جهازكِ أو هاتفكِ لتظهر فوراً في المعاينة (أو ضعيها بنفس الأسماء بجانب ملف <code class="bg-lavender-100 px-1 rounded">index.html</code>).
-      </p>
-
-      <div class="space-y-3 text-sm">
-        <label class="block p-3 rounded-2xl bg-lavender-50 border border-lavender-200 cursor-pointer hover:bg-lavender-100/70 transition">
-          <div class="font-bold text-lavender-700 mb-1">1. صورة الباب المقفول (<code class="text-xs">door-closed.jpg</code>)</div>
-          <input id="upload-closed" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-
-        <label class="block p-3 rounded-2xl bg-cream-100 border border-gold-200 cursor-pointer hover:bg-gold-100/60 transition">
-          <div class="font-bold text-gold-500 mb-1">2. صورة الباب المفتوح (<code class="text-xs">door-open.jpg</code>)</div>
-          <input id="upload-open" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-
-        <label class="block p-3 rounded-2xl bg-sage-100 border border-sage-200 cursor-pointer hover:bg-sage-200/50 transition">
-          <div class="font-bold text-sage-500 mb-1">3. صورة الخريطة الكاملة (<code class="text-xs">map.png</code>)</div>
-          <input id="upload-map" type="file" accept="image/*" class="block w-full text-xs text-ink/70" />
-        </label>
-      </div>
-
-      <div class="mt-5 flex items-center justify-between gap-2">
-        <button id="clear-images-btn" type="button"
-          class="px-4 py-2 rounded-full bg-dusty-100 text-dusty-400 text-xs font-bold hover:bg-dusty-200/60 transition cursor-pointer">
-          مسح الصور المحفوظة
-        </button>
-        <button id="settings-done-btn" type="button"
-          class="px-6 py-2 rounded-full bg-gradient-to-l from-gold-400 to-gold-300 text-ink text-xs font-extrabold shadow-sm cursor-pointer">
-          تم وحفظ ✨
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Message -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-ink text-cream-50 text-xs sm:text-sm font-bold shadow-xl"></div>
-
-  <!-- =========================================================
-       APPLICATION SCRIPT
-  ========================================================== -->
-  <script>
-    // =========================================================
-    // 1. DIRECT IMAGE SLOTS (Put your 3 files in the same folder)
-    // =========================================================
-    const DEFAULT_IMAGES = {
-      closed: 'door-closed.jpg',
-      open: 'door-open.jpg',
-      map: 'map.png',
-    };
-
-    // =========================================================
-    // 2. EXACT HOTSPOT COORDINATES & MODAL CONTENT
-    // =========================================================
-    const HOTSPOTS = [
-      {
-        id: 'family',
-        isHouse: true,
-        title: 'بيت أسرة مَن أنتِ؟',
-        subtitle: 'دفا الصحبة والاحتواء',
-        emoji: '🏡',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '14%', left: '26%', width: '48%', height: '20%' },
-        description: 'هنا المكان اللي بتحسي فيه إنك مش لوحدك. أسرة مَن أنتِ؟ هي بيت دافي بيجمعنا على الود، التشجيع، ومشاركة اللحظات الحقيقية من غير تكلّف.',
-        extraHTML: `
-          <div class="mt-4 grid grid-cols-2 gap-3 text-center">
-            <div class="p-3 rounded-2xl bg-lavender-50 border border-lavender-200">
-              <div class="text-xl">🤍</div>
-              <div class="text-xs font-bold text-lavender-700 mt-1">مساحة آمنة</div>
-              <p class="text-[11px] text-ink/70">للحكايات والفضفضة</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-sage-100 border border-sage-200">
-              <div class="text-xl">🌱</div>
-              <div class="text-xs font-bold text-sage-500 mt-1">صحبة طيبة</div>
-              <p class="text-[11px] text-ink/70">بنشجع بعض بهدوء</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'shop',
-        isHouse: true,
-        title: 'دكان المنتجات',
-        subtitle: 'دفاتر وستيكرات بتشبهك',
-        emoji: '🛍️',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '27%', left: '5%', width: '36%', height: '20%' },
-        description: 'منتجات مصممة بحب وتفاصيل هادية عشان تزين مكتبك وتفرح قلبك في كل مرة تفتحي فيها دفترك.',
-        extraHTML: `
-          <div class="mt-4 space-y-2.5">
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-lavender-50 border border-lavender-200">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">📓</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">دفتر التدوين الهادي</div>
-                <div class="text-xs text-ink/70">ورق كريمي ناعم + صفحات امتنان وتأمل</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-dusty-100 border border-dusty-200">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">🌸</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">مجموعة ستيكرات "مَن أنتِ؟"</div>
-                <div class="text-xs text-ink/70">رسومات باستيل دافئة وعبارات مشجعة</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-300">
-              <span class="text-2xl bg-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">🕯️</span>
-              <div class="flex-1">
-                <div class="font-bold text-sm text-ink">شمعة اللافندر والفانيليا</div>
-                <div class="text-xs text-ink/70">رفيقة جلسات التدوين المسائية</div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'journaling',
-        isHouse: true,
-        title: 'نادي التدوين',
-        subtitle: 'فضفضي بورقة وقلم',
-        emoji: '✍️',
-        badgeColor: 'bg-sage-100 text-sage-500',
-        style: { top: '27%', left: '60%', width: '36%', height: '20%' },
-        description: 'خدي نفس عميق، وامسكي قلمك. هنا بنتعلم نسمع صوتنا الداخلي من خلال التدوين اليومي وتنظيم الأفكار بهدوء.',
-        interactive: 'journaling'
-      },
-      {
-        id: 'ramadan',
-        isHouse: true,
-        title: 'إصدار رمضان 2027',
-        subtitle: 'مفاجآت نور وسكينة قريبًا',
-        emoji: '🌙',
-        badgeColor: 'bg-gold-100 text-gold-500',
-        style: { top: '43%', left: '32%', width: '36%', height: '20%' },
-        description: 'بنجهّز لكم نسخة استثنائية من "دفتر رمضان 2027"… مليانة هدوء، تخطيط للعبادات، وتأملات تلمس القلب.',
-        interactive: 'ramadan'
-      },
-      {
-        id: 'mail',
-        isHouse: true,
-        title: 'وئس و نادي البريد',
-        subtitle: 'رسائل دافئة بتوصلك',
-        emoji: '💌',
-        badgeColor: 'bg-dusty-100 text-dusty-400',
-        style: { top: '50%', left: '64%', width: '33%', height: '18%' },
-        description: 'في عالم الرسائل السريعة، لسه للكلمة المكتوبة بصدق سحرها الخاص. افتحي ظرفك المفاجئ النهارده!',
-        interactive: 'mail'
-      },
-      {
-        id: 'world',
-        isHouse: true,
-        title: 'عالم مَن أنتِ؟',
-        subtitle: 'لكل حكاية باب… افتحي بابكِ',
-        emoji: '🔑',
-        badgeColor: 'bg-lavender-100 text-lavender-700',
-        style: { top: '62%', left: '3%', width: '36%', height: '24%' },
-        description: 'السؤال اللي بدأ منه كل شيء: مَن أنتِ؟ مش عشان نجاوب عليه مرة واحدة، لكن عشان نكتشف نفسنا في كل مرحلة بحب وفضول.',
-        extraHTML: `
-          <div class="mt-4 p-4 rounded-2xl bg-lavender-50 border border-lavender-200 text-center">
-            <p class="font-serif text-xl font-bold text-lavender-700">
-              "لكل حكاية باب… افتحي بابكِ"
-            </p>
-            <p class="text-xs text-ink/75 mt-2">
-              إحنا بنحتفي بالتفاصيل الصغيرة، بالهدوء بعد يوم طويل، وبالبنت الحقيقية اللي جواكي.
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'diary',
-        isHouse: true,
-        title: 'يوميات مَن أنتِ؟',
-        subtitle: 'ركن الكنبة والشاي الدافي',
-        emoji: '☕',
-        badgeColor: 'bg-dusty-100 text-dusty-400',
-        style: { top: '70%', left: '58%', width: '39%', height: '20%' },
-        description: 'مقتطفات حقيقية بتشبهنا… لحظات ضحك، تعب، امتنان، وكوباية شاي سخنة بتصلّح مزاج اليوم كله.',
-        extraHTML: `
-          <div class="mt-4 space-y-2.5 text-sm">
-            <div class="p-3.5 rounded-2xl bg-dusty-100/70 border border-dusty-200">
-              <div class="text-xs font-bold text-dusty-400 mb-1">☕ تأمل اليوم</div>
-              <p class="text-ink/85">"النهارده اتعلمت إن مش لازم أنجز كل حاجة عشان يكون يومي ناجح… كفاية إني كنت لطيفة مع نفسي."</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-300">
-              <div class="text-xs font-bold text-gold-500 mb-1">🌙 همسة مسائية</div>
-              <p class="text-ink/85">"أحلى لحظة في اليوم هي أول دقيقتين هدوء بعد ما كل حاجة تهدى."</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'chibi',
-        isHouse: false,
-        title: 'أهلاً بيكي يا جميلة! 💜',
-        subtitle: 'رفيقتك في الساحة',
-        emoji: '👧🏻',
-        badgeColor: 'bg-gold-100 text-gold-500',
-        style: { top: '74%', left: '35%', width: '22%', height: '18%' },
-        description: 'أنا فرحانة إنك جيتي تزورينا النهارده! 🌸 خدي وقتك ولفي براحتك بين البيوت السبعة… وكل بيت فيه مفاجأة دافئة مستنياكي.',
-        extraHTML: `
-          <div class="mt-4 p-4 rounded-2xl bg-gold-100/70 border border-gold-200 text-center">
-            <p class="text-sm font-bold text-ink">قوليلي… تحبي نفتح باب أنهي بيت الأول؟ ✨</p>
-          </div>
-        `
-      }
-    ];
-
-    const TOTAL_HOUSES = HOTSPOTS.filter((h) => h.isHouse).length;
-    let openedHouses = new Set();
-    let soundEnabled = true;
-    let savedJournalNote = '';
-
-    // Load saved state safely
-    try {
-      const savedDoors = localStorage.getItem('manAnti_real_opened');
-      if (savedDoors) openedHouses = new Set(JSON.parse(savedDoors));
-      const savedNote = localStorage.getItem('manAnti_real_journal');
-      if (savedNote) savedJournalNote = savedNote;
-    } catch (e) {}
-
-    // Load saved custom uploaded images from localStorage
-    function loadSavedImages() {
-      const keys = ['closed', 'open', 'map'];
-      const elIds = { closed: 'img-door-closed', open: 'img-door-open', map: 'img-map' };
-      keys.forEach((key) => {
-        try {
-          const dataUrl = localStorage.getItem(`manAnti_img_${key}`);
-          if (dataUrl) {
-            document.getElementById(elIds[key]).src = dataUrl;
-          } else {
-            document.getElementById(elIds[key]).src = DEFAULT_IMAGES[key];
-          }
-        } catch (e) {}
-      });
-    }
-
-    // Handle file upload -> Data URL & save
-    function bindImageUpload(inputId, key, imgId) {
-      const input = document.getElementById(inputId);
-      input.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const url = ev.target.result;
-          document.getElementById(imgId).src = url;
-          try {
-            localStorage.setItem(`manAnti_img_${key}`, url);
-            showToast('تم تحديث الصورة وحفظها بنجاح ✨');
-          } catch (err) {
-            // Fallback to object URL if image is too large for localStorage
-            document.getElementById(imgId).src = URL.createObjectURL(file);
-            showToast('تم عرض الصورة في هذه الجلسة ✨');
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // --- Soft Magical Chime (Web Audio API) ---
-    function playChime() {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.7);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.08);
-          osc.stop(ctx.currentTime + i * 0.08 + 0.75);
-        });
-      } catch (e) {}
-    }
-
-    // --- Floating Sparkles ---
-    function createSparkles() {
-      const container = document.getElementById('sparkles-container');
-      for (let i = 0; i < 20; i++) {
-        const el = document.createElement('div');
-        el.className = 'sparkle-particle';
-        const size = Math.random() * 8 + 4;
-        el.style.width = `${size}px`;
-        el.style.height = `${size}px`;
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.top = `${Math.random() * 100}vh`;
-        el.style.setProperty('--dur', `${Math.random() * 4 + 4}s`);
-        el.style.setProperty('--delay', `${Math.random() * 3}s`);
-        container.appendChild(el);
-      }
-    }
-
-    // --- Sparkle Burst Effect ---
-    function triggerBurst(x, y) {
-      const emojis = ['✨', '💜', '🌸', '💛', '🦋'];
-      for (let i = 0; i < 12; i++) {
-        const item = document.createElement('span');
-        item.className = 'burst-item';
-        item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        item.style.left = `${x}px`;
-        item.style.top = `${y}px`;
-        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
-        const dist = 55 + Math.random() * 65;
-        item.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        item.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-        item.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
-        document.body.appendChild(item);
-        setTimeout(() => item.remove(), 900);
-      }
-    }
-
-    // --- Toast Helper ---
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
-    }
-
-    // --- Switch Stage ---
-    function showStage(stageName) {
-      const stages = {
-        closed: document.getElementById('stage-closed'),
-        open: document.getElementById('stage-open'),
-        map: document.getElementById('stage-map'),
-      };
-      Object.values(stages).forEach((s) => s.classList.add('hidden-stage'));
-      stages[stageName].classList.remove('hidden-stage');
-
-      const pill = document.getElementById('progress-pill');
-      if (stageName === 'map') {
-        pill.classList.remove('hidden');
-        pill.classList.add('flex');
-      } else {
-        pill.classList.add('hidden');
-        pill.classList.remove('flex');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // --- Render Hotspots on the Map ---
-    function renderHotspots() {
-      const layer = document.getElementById('hotspots-layer');
-      layer.innerHTML = '';
-
-      HOTSPOTS.forEach((spot) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hotspot-btn flex items-center justify-center p-1';
-        btn.setAttribute('aria-label', spot.title);
-        Object.assign(btn.style, spot.style);
-
-        const isVisited = spot.isHouse && openedHouses.has(spot.id);
-        btn.innerHTML = `
-          <span class="hotspot-label px-2.5 py-1 rounded-full bg-cream-50/95 border border-gold-300 text-ink text-[10px] sm:text-xs font-extrabold shadow-md whitespace-nowrap">
-            ${isVisited ? '✓ ' : ''}${spot.emoji} ${spot.title}
-          </span>
-        `;
-
-        btn.addEventListener('click', (e) => {
-          triggerBurst(e.clientX, e.clientY);
-          openModal(spot);
-        });
-
-        layer.appendChild(btn);
-      });
-
-      updateProgressUI();
-    }
-
-    // --- Update Progress Bar ---
-    function updateProgressUI() {
-      const count = openedHouses.size;
-      const text = document.getElementById('progress-text');
-      const bar = document.getElementById('progress-bar');
-
-      if (count === TOTAL_HOUSES) {
-        text.textContent = `استكشفتي كل البيوت (${count}/${TOTAL_HOUSES}) 🎉`;
-      } else {
-        text.textContent = `تم استكشاف ${count} من ${TOTAL_HOUSES} بيوت`;
-      }
-      bar.style.width = `${(count / TOTAL_HOUSES) * 100}%`;
-    }
-
-    // --- Open House Modal ---
-    function openModal(spot) {
-      playChime();
-      if (spot.isHouse) {
-        openedHouses.add(spot.id);
-        try {
-          localStorage.setItem('manAnti_real_opened', JSON.stringify([...openedHouses]));
-        } catch (e) {}
-      }
-
-      const body = document.getElementById('modal-body');
-      let interactiveHTML = spot.extraHTML || '';
-
-      if (spot.interactive === 'journaling') {
-        interactiveHTML = `
-          <div class="mt-4 p-4 rounded-2xl bg-sage-100/80 border border-sage-200">
-            <div class="text-xs font-bold text-sage-500 mb-1">✨ سؤال التدوين النهارده:</div>
-            <p class="text-sm font-bold text-ink mb-2">"إيه أكتر حاجة صغيرة أسعدتك النهارده وعايزة تفتكريها؟"</p>
-            <textarea id="journal-input" rows="3" placeholder="اكتبي فكرتك هنا بهدوء..."
-              class="w-full rounded-xl border border-sage-300 bg-white/95 p-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lavender-300 resize-none">${savedJournalNote}</textarea>
-            <div class="flex items-center justify-between mt-2">
-              <button id="save-journal-btn" type="button"
-                class="px-4 py-1.5 rounded-full bg-sage-500 text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">
-                احفظي تدوينتك 💾
-              </button>
-              <span id="journal-status" class="text-[11px] text-sage-500 font-bold"></span>
-            </div>
-          </div>
-        `;
-      }
-
-      if (spot.interactive === 'mail') {
-        interactiveHTML = `
-          <div class="mt-4 p-5 rounded-2xl bg-dusty-100/80 border-2 border-dashed border-dusty-300 text-center">
-            <div class="text-3xl mb-2">💌</div>
-            <div class="text-xs font-bold text-dusty-400 mb-2">مفاجأة! لقيتي رسالة دافئة في نادي البريد:</div>
-            <p id="mail-quote" class="font-serif text-xl font-bold text-ink leading-relaxed">
-              "كل حكاية بتبدأ بخطوة بسيطة… وإحنا هنا معاكي."
-            </p>
-            <button id="new-letter-btn" type="button"
-              class="mt-4 px-4 py-1.5 rounded-full bg-white border border-dusty-300 text-dusty-400 text-xs font-bold hover:bg-dusty-200/40 transition cursor-pointer">
-              افتحي رسالة تانية ✨
-            </button>
-          </div>
-        `;
-      }
-
-      if (spot.interactive === 'ramadan') {
-        interactiveHTML = `
-          <div class="mt-4 p-4 rounded-2xl bg-gradient-to-b from-gold-100 to-cream-50 border border-gold-300 text-center">
-            <div class="text-3xl mb-1">🌙✨</div>
-            <div class="font-bold text-base text-ink">إصدار رمضان 2027 — قريبًا!</div>
-            <p class="text-xs text-ink/75 mt-1 mb-3">بنجهّز لكم مفاجآت دافئة وتصميم جديد يشبه هدوء الليالي الرمضانية.</p>
-            <button id="notify-ramadan-btn" type="button"
-              class="px-5 py-2 rounded-full bg-gold-300 hover:bg-gold-400 text-ink text-xs font-extrabold shadow-sm transition cursor-pointer">
-              فكّريني أول ما ينزل 🔔
-            </button>
-          </div>
-        `;
-      }
-
-      body.innerHTML = `
-        <div class="text-center mb-3">
-          <div class="text-4xl mb-2">${spot.emoji}</div>
-          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${spot.badgeColor} mb-2">${spot.subtitle}</span>
-          <h2 class="text-2xl font-extrabold text-ink">${spot.title}</h2>
-        </div>
-        <p class="text-sm text-ink/85 leading-relaxed text-center">${spot.description}</p>
-        ${interactiveHTML}
-      `;
-
-      // Bind interactive actions inside modal
-      if (spot.interactive === 'journaling') {
-        document.getElementById('save-journal-btn').addEventListener('click', () => {
-          savedJournalNote = document.getElementById('journal-input').value.trim();
-          try { localStorage.setItem('manAnti_real_journal', savedJournalNote); } catch (e) {}
-          document.getElementById('journal-status').textContent = savedJournalNote ? 'تم الحفظ 💜' : 'اكتبي كلمة الأول ✨';
-          showToast('تم حفظ تدوينتك بنجاح ✨');
-        });
-      }
-
-      if (spot.interactive === 'mail') {
-        const letters = [
-          '"كل حكاية بتبدأ بخطوة بسيطة… وإحنا هنا معاكي."',
-          '"خديلك لحظة فخورة بنفسك على كل اللي عدّيتي بيه."',
-          '"إنتِ كفاية زي ما إنتِ النهارده، وبكرة أجمل بإذن الله."',
-          '"لو اليوم تقيل شوية، بكرة هيكون أخف وألطف عليكي."'
-        ];
-        let idx = 0;
-        document.getElementById('new-letter-btn').addEventListener('click', () => {
-          idx = (idx + 1) % letters.length;
-          document.getElementById('mail-quote').textContent = letters[idx];
-          playChime();
-        });
-      }
-
-      if (spot.interactive === 'ramadan') {
-        document.getElementById('notify-ramadan-btn').addEventListener('click', () => {
-          showToast('تم تسجيل اهتمامك بإصدار رمضان 2027 🌙');
-        });
-      }
-
-      const modal = document.getElementById('house-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      renderHotspots();
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('house-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // --- Event Bindings ---
-    document.getElementById('open-door-hotspot').addEventListener('click', (e) => {
-      playChime();
-      triggerBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
-      showStage('open');
     });
 
-    document.getElementById('enter-map-btn').addEventListener('click', (e) => {
-      playChime();
-      triggerBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
-      showStage('map');
-    });
-
-    document.getElementById('back-to-closed-btn').addEventListener('click', () => showStage('closed'));
-    document.getElementById('replay-door-btn').addEventListener('click', () => showStage('closed'));
-
-    document.getElementById('toggle-labels-btn').addEventListener('click', (e) => {
-      const map = document.getElementById('map-container');
-      map.classList.toggle('show-labels');
-      e.target.textContent = map.classList.contains('show-labels') ? '🙈 إخفاء الأسماء' : '👁️ إظهار الأسماء';
-    });
-
-    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
-    });
-
-    document.getElementById('modal-close-x').addEventListener('click', closeModal);
-    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-    document.getElementById('house-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'house-modal') closeModal();
-    });
-
-    // Settings Modal
-    const settingsModal = document.getElementById('settings-modal');
-    const closeSettings = () => {
-      settingsModal.classList.add('hidden');
-      settingsModal.classList.remove('flex');
-    };
-    document.getElementById('open-settings-btn').addEventListener('click', () => {
-      settingsModal.classList.remove('hidden');
-      settingsModal.classList.add('flex');
-    });
-    document.getElementById('settings-close-x').addEventListener('click', closeSettings);
-    document.getElementById('settings-done-btn').addEventListener('click', closeSettings);
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target.id === 'settings-modal') closeSettings();
-    });
-
-    document.getElementById('clear-images-btn').addEventListener('click', () => {
-      ['closed', 'open', 'map'].forEach((k) => {
-        try { localStorage.removeItem(`manAnti_img_${k}`); } catch (e) {}
-      });
-      loadSavedImages();
-      showToast('تمت استعادة الإعدادات الافتراضية ✨');
-    });
-
-    document.getElementById('share-btn').addEventListener('click', () => {
-      const text = `تم استكشاف ${openedHouses.size} من ${TOTAL_HOUSES} بيوت في ساحة عوالم مَن أنتِ؟ ✨💜`;
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ رسالة المشاركة 💜');
-      } catch (e) {
-        showToast(text);
-      }
-      temp.remove();
-    });
-
-    // Init
-    window.addEventListener('DOMContentLoaded', () => {
-      createSparkles();
-      loadSavedImages();
-      bindImageUpload('upload-closed', 'closed', 'img-door-closed');
-      bindImageUpload('upload-open', 'open', 'img-door-open');
-      bindImageUpload('upload-map', 'map', 'img-map');
-      renderHotspots();
-    });
+    updateProgress();
   </script>
 </body>
 </html>
